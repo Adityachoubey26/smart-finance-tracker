@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* 
+  Theme Engine - Dynamic CSS Variables
+  All colors are mapped to variables that change based on [data-theme]
+*/
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-glow: var(--primary-glow);
+  --color-accent: var(--accent);
+  --color-bg-main: var(--bg-main);
+  --color-bg-card: var(--bg-card);
+  --color-bg-sidebar: var(--bg-sidebar);
+  --color-border-main: var(--border-main);
+  --color-text-main: var(--text-main);
+  --color-text-dim: var(--text-dim);
+}
+
+:root {
+  /* Default: Midnight Black */
+  --primary: #10b981;
+  --primary-glow: rgba(16, 185, 129, 0.4);
+  --accent: #3b82f6;
+  --bg-main: #050505;
+  --bg-card: rgba(18, 18, 18, 0.7);
+  --bg-sidebar: rgba(10, 10, 10, 0.8);
+  --border-main: rgba(255, 255, 255, 0.05);
+  --text-main: #ffffff;
+  --text-dim: #94a3b8;
+}
+
+[data-theme='ocean'] {
+  --primary: #38bdf8;
+  --primary-glow: rgba(56, 189, 248, 0.4);
+  --accent: #818cf8;
+  --bg-main: #020617;
+  --bg-card: rgba(15, 23, 42, 0.7);
+  --bg-sidebar: rgba(7, 10, 25, 0.8);
+  --border-main: rgba(56, 189, 248, 0.1);
+  --text-main: #f1f5f9;
+  --text-dim: #94a3b8;
+}
+
+[data-theme='neon'] {
+  --primary: #a855f7;
+  --primary-glow: rgba(168, 85, 247, 0.4);
+  --accent: #d946ef;
+  --bg-main: #0f0720;
+  --bg-card: rgba(46, 16, 101, 0.4);
+  --bg-sidebar: rgba(25, 10, 50, 0.8);
+  --border-main: rgba(168, 85, 247, 0.2);
+  --text-main: #ffffff;
+  --text-dim: #c084fc;
+}
+
+[data-theme='glass'] {
+  --primary: #ffffff;
+  --primary-glow: rgba(255, 255, 255, 0.4);
+  --accent: #3b82f6;
+  --bg-main: #0f172a;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-sidebar: rgba(0, 0, 0, 0.2);
+  --border-main: rgba(255, 255, 255, 0.1);
+  --text-main: #ffffff;
+  --text-dim: #94a3b8;
+}
+
+[data-theme='minimal'] {
+  --primary: #000000;
+  --primary-glow: rgba(0, 0, 0, 0.1);
+  --accent: #64748b;
+  --bg-main: #ffffff;
+  --bg-card: rgba(248, 250, 252, 0.8);
+  --bg-sidebar: #f1f5f9;
+  --border-main: #e2e8f0;
+  --text-main: #0f172a;
+  --text-dim: #64748b;
+}
+
+[data-theme='emerald'] {
+  --primary: #059669;
+  --primary-glow: rgba(5, 150, 105, 0.4);
+  --accent: #10b981;
+  --bg-main: #022c22;
+  --bg-card: rgba(6, 78, 59, 0.6);
+  --bg-sidebar: rgba(2, 44, 34, 0.9);
+  --border-main: rgba(16, 185, 129, 0.1);
+  --text-main: #ecfdf5;
+  --text-dim: #6ee7b7;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-main);
+  transition: all 0.3s ease;
+}
+
+.glass:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.sidebar-glass {
+  background: var(--bg-sidebar);
+  backdrop-filter: blur(30px);
+  border-right: 1px solid var(--border-main);
+}
+
+/* 3D Depth & Background */
+.bg-blob {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.15;
+  pointer-events: none;
+  animation: blob-move 20s infinite alternate ease-in-out;
+}
+
+@keyframes blob-move {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(10%, 10%) scale(1.1); }
+  66% { transform: translate(-5%, 15%) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.blob-1 { background: var(--primary); top: -200px; right: -100px; }
+.blob-2 { background: var(--accent); bottom: -200px; left: -100px; animation-delay: -5s; }
+.blob-3 { background: var(--primary); top: 50%; left: 50%; opacity: 0.05; animation-delay: -10s; }
+
+/* Custom Animations */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-main);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
